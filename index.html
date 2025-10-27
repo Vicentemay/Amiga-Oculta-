@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Oculto Natal 🎄</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffefef, #ffe6b3);
+    }
+    .container {
+      position: relative;
+      z-index: 2;
+      background: #fff8f0;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      margin: 50px auto;
+    }
+    h1 {
+      color: #b30000;
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+    p {
+      margin-bottom: 20px;
+      color: #006600;
+      font-weight: bold;
+    }
+    input {
+      padding: 12px;
+      width: 80%;
+      border-radius: 10px;
+      border: 2px solid #b30000;
+      font-size: 1em;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    button {
+      padding: 12px 25px;
+      border-radius: 10px;
+      border: none;
+      background-color: #b30000;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover {
+      background-color: #800000;
+    }
+    .msg {
+      margin-top: 20px;
+      font-size: 1.2em;
+      color: #006600;
+      font-weight: bold;
+    }
+
+    /* Animação flocos de neve e presentes */
+    .flake, .gift {
+      position: fixed;
+      top: -50px;
+      z-index: 1;
+      font-size: 24px;
+      pointer-events: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1> Amiga oculta de Natal🎁</h1>
+    <p>Digite seu nome para descobrir quem você tirou!</p>
+    <input id="nome" placeholder="Seu nome" />
+    <br>
+    <button onclick="verResultado()">Sorteio</button>
+    <div id="mensagem" class="msg"></div>
+  </div>
+
+  <script>
+    // Lista de participantes pré-definida
+    const participantes = ["Mayara", "Alexandra", "Erika", "Vania", "Ohana", "Isabela"];
+    let disponiveis = [...participantes];
+
+    function sortearAmigo(nome) {
+      const opcoes = disponiveis.filter(p => p !== nome);
+      if (opcoes.length === 0) return null;
+      const index = Math.floor(Math.random() * opcoes.length);
+      const amigo = opcoes[index];
+      disponiveis = disponiveis.filter(p => p !== amigo);
+      return amigo;
+    }
+
+    function verResultado() {
+      const nome = document.getElementById('nome').value.trim();
+      const msg = document.getElementById('mensagem');
+
+      if (!nome) {
+        msg.textContent = 'Por favor, digite seu nome!';
+        return;
+      }
+      if (!participantes.includes(nome)) {
+        msg.textContent = 'Nome não encontrado na lista de participantes!';
+        return;
+      }
+
+      const amigo = sortearAmigo(nome);
+      if (!amigo) {
+        msg.textContent = 'Não há mais amigos disponíveis para sortear 😅';
+        return;
+      }
+
+      msg.textContent = `🎁 ${nome}, você tirou ${amigo}! Feliz Natal! 🎅`;
+    }
+
+    // Função para gerar flocos de neve e presentes
+    function criarElementos() {
+      const chars = ['❄️', '🎁'];
+      for(let i=0; i<20; i++){
+        const span = document.createElement('span');
+        span.textContent = chars[Math.floor(Math.random() * chars.length)];
+        span.className = Math.random() > 0.5 ? 'flake' : 'gift';
+        span.style.left = Math.random() * window.innerWidth + 'px';
+        span.style.fontSize = (20 + Math.random()*20) + 'px';
+        span.style.opacity = Math.random();
+        document.body.appendChild(span);
+      }
+    }
+
+    function animar() {
+      const elems = document.querySelectorAll('.flake, .gift');
+      elems.forEach(el => {
+        let top = parseFloat(el.style.top);
+        top += 1 + Math.random()*2;
+        if(top > window.innerHeight){
+          top = -50;
+          el.style.left = Math.random() * window.innerWidth + 'px';
+        }
+        el.style.top = top + 'px';
+      });
+      requestAnimationFrame(animar);
+    }
+
+    criarElementos();
+    animar();
+  </script>
+</body>
+</html>
+
